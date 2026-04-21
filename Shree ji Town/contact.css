@@ -1,0 +1,289 @@
+/* 
+   Shree Ji Town - Contact Page Styling
+*/
+
+:root {
+    --gold: #D4AF37;
+    --saffron: #FF9933;
+    --black: #0C0A09;
+    --white: #ffffff;
+    --stone-100: #f5f5f4;
+    --stone-300: #d6d3d1;
+    --stone-400: #a8a29e;
+    --stone-500: #78716c;
+    --stone-800: #292524;
+    --stone-900: #1c1917;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--black);
+    color: var(--stone-300);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Navbar Inherited */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.5rem 0;
+    background: rgba(12, 10, 9, 0.98);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-family: 'Playfair Display', serif;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.nav-links a {
+    color: var(--stone-300);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    transition: color 0.3s;
+}
+
+.nav-links a.active, .nav-links a:hover {
+    color: var(--gold);
+}
+
+.book-btn {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.6rem 1.5rem;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+/* Contact Hero */
+.contact-hero {
+    padding: 12rem 0 6rem;
+    background: linear-gradient(rgba(12, 10, 9, 0.7), rgba(12, 10, 9, 0.7)), 
+                url('https://images.unsplash.com/photo-1544145945-f904253d0c7e?auto=format&fit=crop&q=80&w=1500');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+}
+
+.label {
+    color: var(--gold);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+    margin-bottom: 1.5rem;
+}
+
+.contact-hero h1 {
+    font-size: 4.5rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+}
+
+.contact-hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.contact-hero p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--stone-400);
+}
+
+/* Contact Grid */
+.contact-section {
+    padding: 8rem 0;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 6rem;
+    align-items: flex-start;
+}
+
+@media (max-width: 968px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+    }
+}
+
+/* Info Side */
+.contact-info {
+    display: grid;
+    gap: 3rem;
+}
+
+.info-item {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.info-item .icon {
+    font-size: 1.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    background: rgba(212, 175, 55, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--gold);
+    flex-shrink: 0;
+}
+
+.info-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+}
+
+.info-item p {
+    font-size: 0.9rem;
+    color: var(--stone-500);
+    line-height: 1.6;
+}
+
+/* Form Side */
+.contact-form {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 3.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 640px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--stone-400);
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--stone-800);
+    padding: 1rem;
+    color: var(--white);
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.submit-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--black);
+    padding: 1.25rem;
+    border: none;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.submit-btn:hover {
+    background: var(--saffron);
+    transform: translateY(-2px);
+}
+
+.form-status {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    min-height: 1.2rem;
+}
+
+.status-success { color: #4ade80; }
+.status-error { color: #f87171; }
+
+/* Footer */
+footer {
+    padding: 4rem 0;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+footer p {
+    font-size: 0.75rem;
+    color: var(--stone-800);
+}
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}

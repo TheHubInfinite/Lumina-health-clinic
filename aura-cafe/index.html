@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Artisan Coffee & Roastery</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #967E76;
+            --bg: #FDFCF8;
+            --white: #ffffff;
+            --text-muted: #666;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bg); 
+            color: var(--primary); 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        /* --- UPDATED NAVIGATION (Desktop) --- */
+nav {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 20px 8%; 
+    position: fixed; 
+    width: 100%; 
+    top: 0; 
+    left: 0;
+    z-index: 2000;
+    background: rgba(255, 255, 255, 0.95); 
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--primary); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+/* --- THE HAMBURGER ICON (Hidden on Desktop) --- */
+.menu-icon { display: none; cursor: pointer; }
+.menu-icon div { width: 25px; height: 3px; background: #1a1a1a; margin: 5px; border-radius: 2px; }
+
+/* --- MOBILE DRAWER (Hidden by default) --- */
+.mobile-nav-drawer {
+    position: fixed; top: 0; right: -100%; width: 280px; height: 100vh;
+    background: white; z-index: 3000; transition: 0.4s ease;
+    display: flex; flex-direction: column; padding: 100px 40px; gap: 25px;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+}
+.mobile-nav-drawer.active { right: 0; }
+.mobile-nav-drawer a { text-decoration: none; color: #1a1a1a; font-weight: 600; font-size: 1.2rem; }
+.close-btn { position: absolute; top: 20px; right: 30px; font-size: 2.5rem; cursor: pointer; }
+
+/* --- HERO SECTION (Desktop) --- */
+.hero {
+    height: 100vh; display: flex; align-items: center; padding: 0 8%;
+    background: linear-gradient(to right, #fdfcf8 40%, #f5f2eb 100%);
+}
+.hero-text h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1.1; margin-bottom: 25px; }
+.hero-img { flex: 1; text-align: right; }
+.hero-img img { 
+    width: 100%; 
+    max-width: 450px; /* Limits the size on laptops */
+    border-radius: 50px; /* Creates the beautiful smooth curves */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); /* Adds a soft shadow for class */
+    animation: float 6s ease-in-out infinite; /* Brings back the floating effect */
+}
+        /* --- SECTIONS --- */
+        .section { padding: 100px 8%; }
+        .section-tag { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; display: block; margin-bottom: 10px; }
+        
+        /* --- SHOP GRID (Showcase Style) --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-top: 50px; }
+        .product-card { background: white; padding: 20px; border-radius: 20px; transition: var(--transition); text-align: center; border: 1px solid #f0f0f0; }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .product-card img { width: 100%; height: 280px; object-fit: cover; border-radius: 15px; margin-bottom: 20px; }
+        .product-card h3 { font-family: 'Playfair Display'; font-size: 1.3rem; margin-bottom: 10px; }
+        .product-card p { font-size: 0.85rem; color: var(--text-muted); }
+        
+        /* --- STORIES --- */
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .blog-card { background: #1a1a1a; color: white; padding: 40px; border-radius: 15px; }
+        .blog-card p { font-style: italic; color: #ccc; margin-bottom: 20px; }
+        .blog-card h4 { color: var(--accent); }
+
+        /* --- BUTTONS --- */
+        .btn { 
+            padding: 15px 35px; background: var(--primary); color: white; 
+            text-decoration: none; border-radius: 50px; display: inline-block; 
+            font-weight: 600; border: none; cursor: pointer; transition: var(--transition);
+        }
+        .btn:hover { background: var(--accent); transform: scale(1.05); }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        /* --- MOBILE FIXES (FOR PHONES) --- */
+@media (max-width: 768px) {
+    /* 1. Hide desktop links, show hamburger */
+    .nav-links { display: none !important; }
+    .menu-icon { display: block !important; }
+
+    /* 2. Fix the Hero layout and image balance */
+    .hero { 
+        flex-direction: column !important; 
+        text-align: center !important; 
+        padding: 120px 5% 50px 5% !important; 
+        height: auto !important; 
+    }
+    .hero-text h1 { font-size: 2.8rem !important; margin-bottom: 20px; }
+    .hero-img { width: 100% !important; margin-top: 30px !important; text-align: center !important; }
+    .hero-img img { width: 90% !important; max-width: 380px !important; }
+
+    /* 3. Fix the overall padding for sections */
+    .section { padding: 60px 5% !important; }
+    .grid { grid-template-columns: 1fr !important; }
+}
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+  <nav class="main-nav">
+    <a href="index.html" class="logo">AURA.</a>
+
+    <!-- Desktop Menu -->
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <!-- Mobile Hamburger Icon -->
+    <div class="menu-icon" id="menuToggle" onclick="toggleMenu()">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+
+    <!-- Mobile Slide-out Menu -->
+    <div id="mobileNav" class="mobile-nav-drawer">
+        <span class="close-btn" onclick="toggleMenu()">&times;</span>
+        <a href="index.html" onclick="toggleMenu()">Home</a>
+        <a href="menu.html" onclick="toggleMenu()">Menu</a>
+        <a href="#stories" onclick="toggleMenu()">Stories</a>
+        <a href="contact.html" onclick="toggleMenu()">Contact</a>
+    </div>
+</nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <span class="section-tag">Premium Roastery</span>
+            <h1>Crafting the <br><span>Perfect</span> Pour.</h1>
+            <p style="max-width: 500px; color: var(--text-muted); margin-bottom: 30px;">
+                Experience the art of roasting. From single-origin beans to artisan blends, we bring the world's best coffee to our space.
+            </p>
+            <a href="menu.html" class="btn">Explore Full Menu</a>
+        </div>
+        <div class="hero-img">
+            <img src="https://i.pinimg.com/736x/49/c0/e5/49c0e56c66dd8a7a4f56adf78838a66b.jpg" alt="Coffee">
+        </div>
+    </section>
+
+    <!-- SHOWCASE SECTION -->
+    <section class="section" id="shop">
+        <span class="section-tag" style="text-align:center">Our Craft</span>
+        <h2 style="font-family: 'Playfair Display'; font-size: 3rem; text-align:center">Signature Blends</h2>
+        
+        <div class="grid" id="product-grid">
+            <!-- Products injected via script.js -->
+        </div>
+    </section>
+
+    <!-- STORIES SECTION -->
+    <section class="section" id="stories" style="background: #f5f2eb;">
+        <span class="section-tag">Community</span>
+        <h2 style="font-family: 'Playfair Display'; font-size: 3rem; margin-bottom: 40px;">Customer Stories</h2>
+        
+        <div class="blog-grid">
+            <div class="blog-card">
+                <p>"The Midnight Roast changed my morning routine. Bold, smooth, and exactly what I needed."</p>
+                <h4>— James H.</h4>
+            </div>
+            <div class="blog-card">
+                <p>"Aura isn't just a cafe; it's a sanctuary for coffee lovers. The atmosphere is unmatched."</p>
+                <h4>— Sarah L.</h4>
+            </div>
+            <div class="blog-card">
+                <p>"Best beans I've ever tasted. Freshness is guaranteed every single time."</p>
+                <h4>— Michael T.</h4>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 60px 8%; text-align: center; background: #1a1a1a; color: #777;">
+        <div class="logo" style="color: white; margin-bottom: 20px;">AURA.</div>
+        <p>&copy; 2024 AURA Coffee Roasters. Built for Perfection.</p>
+    </footer>
+
+    <script>
+function toggleMenu() {
+    // 1. Find the menu element by its ID
+    const menu = document.getElementById('mobileNav');
+    
+    // 2. Add or remove the "active" class
+    if (menu) {
+        menu.classList.toggle('active');
+        console.log("Menu toggled!"); // This helps you check if it's working
+    } else {
+        console.error("Could not find the mobileNav element!");
+    }
+}
+</script>
+</body>
+</html>

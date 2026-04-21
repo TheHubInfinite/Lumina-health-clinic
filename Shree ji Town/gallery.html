@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Shree Ji Town | Royal Indian Cuisine</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav id="main-nav">
+        <div class="container nav-container">
+            <div class="logo">Shree Ji Town</div>
+            <div class="nav-links" id="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="gallery.html" class="active">Gallery</a>
+                <a href="about.html">About</a>
+                <a href="#">Contact</a>
+                <button class="book-btn">Book Table</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="gallery-hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="label">Visual Splendor</div>
+                <h1>A Royal <span>Glimpse</span></h1>
+                <p>Immerse yourself in the regal ambiance and culinary artistry of Shree Ji Town through our visual collection.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Gallery Grid Section -->
+    <main class="gallery-section py-10">
+        <div class="container">
+            
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item" data-category="ambiance">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1470" alt="Restaurant Interior" referrerpolicy="no-referrer">
+                    <div class="overlay">
+                        <span>Regal Dining Hall</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item large" data-category="food">
+                    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=1036" alt="Exquisite Plating" referrerpolicy="no-referrer">
+                    <div class="overlay">
+                        <span>Artisanal Plating</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item" data-category="ambiance">
+                    <img src="warm.png.jpg" alt="Warm Atmosphere" referrerpolicy="no-referrer">
+                    <div class="overlay">
+                        <span>Elegant Atmosphere</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item" data-category="interior">
+                    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&q=80&w=1470" alt="Lounge Area" referrerpolicy="no-referrer">
+                    <div class="overlay">
+                        <span>Luxury Lounge</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item wide" data-category="food">
+                    <img src="https://images.unsplash.com/photo-1631515223360-569a52727ae3?auto=format&fit=crop&q=80&w=1500" alt="Royal Biryani" referrerpolicy="no-referrer">
+                    <div class="overlay">
+                        <span>Signature Biryani</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item" data-category="ambiance">
+                    <img src="https://images.unsplash.com/photo-1544145945-f904253d0c7e?auto=format&fit=crop&q=80&w=687" alt="Table Details" referrerpolicy="no-referrer">
+                    <div class="overlay">
+                        <span>Table Esthetics</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 7 -->
+                <div class="gallery-item" data-category="food">
+                    <img src="https://images.unsplash.com/photo-1596797038583-18a68a637391?auto=format&fit=crop&q=80&w=1035" alt="Spices" referrerpolicy="no-referrer">
+                    <div class="overlay">
+                        <span>Authentic Spices</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 8 -->
+                <div class="gallery-item" data-category="hospitality">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&q=80&w=1328" alt="Dessert Presentation" referrerpolicy="no-referrer">
+                    <div class="overlay">
+                        <span>Divine Desserts</span>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Modal for Lightbox -->
+    <div id="gallery-modal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-img">
+        <div id="modal-caption"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="gallery-footer">
+        <div class="container">
+            <p>&copy; 2026 Shree Ji Town. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="gallery.js"></script>
+</body>
+</html>

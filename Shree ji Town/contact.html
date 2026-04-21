@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Shree Ji Town | Royal Indian Cuisine</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav id="main-nav">
+        <div class="container nav-container">
+            <div class="logo">Shree Ji Town</div>
+            <div class="nav-links" id="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="about.html">About</a>
+                <a href="contact.html" class="active">Contact</a>
+                <button class="book-btn">Book Table</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="contact-hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="label">Get In Touch</div>
+                <h1>Connect with <span>Us</span></h1>
+                <p>We are here to assist you. Reach out for reservations, events, or any inquiries.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contact Content -->
+    <main class="contact-section py-10">
+        <div class="container">
+            <div class="contact-grid">
+                
+                <!-- Contact Info -->
+                <div class="contact-info reveal">
+                    <div class="info-item">
+                        <div class="icon">📍</div>
+                        <div class="details">
+                            <h4>Location</h4>
+                            <p>123 Royal Palace Road, <br>Heritage District, Jaipur, RJ</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon">📞</div>
+                        <div class="details">
+                            <h4>Reservations</h4>
+                            <p>+91 123 456 7890 <br>+91 098 765 4321</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon">✉️</div>
+                        <div class="details">
+                            <h4>Email</h4>
+                            <p>dine@shreejitown.com <br>events@shreejitown.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon">🕒</div>
+                        <div class="details">
+                            <h4>Opening Hours</h4>
+                            <p>Mon - Sun: 12:00 PM - 11:30 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form reveal">
+                    <form id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" placeholder="Your Email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" placeholder="Subject of Inquiry">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea rows="5" placeholder="Something you want to share with us..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                    <div id="form-status" class="form-status"></div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="contact-footer">
+        <div class="container">
+            <p>&copy; 2026 Shree Ji Town. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="contact.js"></script>
+</body>
+</html>

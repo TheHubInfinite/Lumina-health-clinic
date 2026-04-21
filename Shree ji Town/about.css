@@ -1,0 +1,299 @@
+/* 
+   Shree Ji Town - About Page Styling
+*/
+
+:root {
+    --gold: #D4AF37;
+    --saffron: #FF9933;
+    --black: #0C0A09;
+    --white: #ffffff;
+    --stone-100: #f5f5f4;
+    --stone-200: #e7e5e4;
+    --stone-300: #d6d3d1;
+    --stone-400: #a8a29e;
+    --stone-500: #78716c;
+    --stone-800: #292524;
+    --stone-900: #1c1917;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--black);
+    color: var(--stone-300);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Navbar */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.5rem 0;
+    background: rgba(12, 10, 9, 0.98);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-family: 'Playfair Display', serif;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.nav-links a {
+    color: var(--stone-300);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    transition: color 0.3s;
+}
+
+.nav-links a.active, .nav-links a:hover {
+    color: var(--gold);
+}
+
+.book-btn {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.6rem 1.5rem;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+/* About Hero */
+.about-hero {
+    padding: 12rem 0 8rem;
+    background: linear-gradient(rgba(12, 10, 9, 0.7), rgba(12, 10, 9, 0.7)), 
+                url('https://images.unsplash.com/photo-1544145945-f904253d0c7e?auto=format&fit=crop&q=80&w=1500');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+}
+
+.label {
+    color: var(--gold);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+    margin-bottom: 1.5rem;
+}
+
+.about-hero h1 {
+    font-size: 4.5rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+}
+
+.about-hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.about-hero p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--stone-400);
+    font-size: 1.125rem;
+}
+
+/* Sections */
+.py-10 {
+    padding: 8rem 0;
+}
+
+.divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 1.5rem 0 2.5rem;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Story Section */
+.story-grid, .chef-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+}
+
+.story-text h2, .chef-text h2 {
+    font-size: 3rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.story-text h2 span, .chef-text h2 span {
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.story-text p, .chef-text p {
+    margin-bottom: 1.5rem;
+    color: var(--stone-400);
+    font-size: 1.05rem;
+    font-weight: 300;
+}
+
+.story-image img, .chef-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+/* Chef Section Specific */
+.chef-image {
+    position: relative;
+}
+
+.chef-name-badge {
+    position: absolute;
+    bottom: -2rem;
+    right: 2rem;
+    background: rgba(12, 10, 9, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--gold);
+    padding: 2rem;
+    text-align: right;
+}
+
+.chef-name-badge h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+}
+
+.chef-name-badge span {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--stone-500);
+}
+
+/* Values Grid */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-top: 5rem;
+}
+
+.value-item {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: all 0.4s ease;
+}
+
+.value-item:hover {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.05);
+    transform: translateY(-10px);
+}
+
+.value-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.value-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 1rem;
+}
+
+.value-item p {
+    font-size: 0.9rem;
+    color: var(--stone-500);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .story-grid, .chef-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+    }
+    
+    .chef-grid .chef-image {
+        order: 2;
+    }
+    
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Footer inherited */
+footer {
+    padding: 4rem 0;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+footer p {
+    font-size: 0.75rem;
+    color: var(--stone-800);
+}
+
+/* Scroll Animation classes */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
