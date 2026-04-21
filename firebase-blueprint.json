@@ -1,0 +1,25 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Information about a patient's medical appointment request.",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string", "description": "Patient's first name" },
+        "lastName": { "type": "string", "description": "Patient's last name" },
+        "email": { "type": "string", "format": "email", "description": "Patient's email address" },
+        "service": { "type": "string", "description": "Selected medical service/department" },
+        "date": { "type": "string", "format": "date", "description": "Desired appointment date" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Time the request was created" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"], "description": "Current status of the appointment" }
+      },
+      "required": ["firstName", "lastName", "email", "service", "date", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "A collection of appointment requests submitted by patients."
+    }
+  }
+}
